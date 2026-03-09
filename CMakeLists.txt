@@ -28,12 +28,22 @@ target_link_libraries(can2040_driver PRIVATE
     hardware_clocks
 )
 
-file(GLOB CANSAT_SOURCES
-        "src/*.cpp"
+add_library(cansat_core STATIC
+    lib/cansat.cpp
+    lib/message.cpp
 )
-add_executable(cansat ${CANSAT_SOURCES})
-target_include_directories(cansat PRIVATE include)
-target_link_libraries(cansat PRIVATE
+target_include_directories(cansat_core PUBLIC
+    include
+)
+target_link_libraries(cansat_core PUBLIC
     can2040_driver
+)
+
+add_executable(cansat
+    src/main.cpp
+)
+
+target_link_libraries(cansat PRIVATE
+    cansat_core
     pico_stdlib
 )
