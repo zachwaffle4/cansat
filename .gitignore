@@ -1,0 +1,33 @@
+# Pico SDK generated files
+/generated
+
+# Build artifacts
+*.elf
+*.bin
+*.hex
+*.uf2
+*.map
+*.dis
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+cmake-*
+!CMakeLists.txt
+!pico_sdk_import.cmake
+
+# Compiler outputs
+*.o
+*.a
+*.so
+*.dylib
+
+# IDE files
+.idea/
+
+# Documentation builds
+html/
+latex/
